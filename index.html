@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pronto Restaurant — Nairobi &amp; Mombasa, Kenya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<style>
+/* ─── REAL PRONTO IMAGE URLS FROM prontorestaurant.co.ke ───
+  Logo:          https://prontorestaurant.co.ke/wp-content/uploads/2024/11/pronto_restaurant_dark__1_-removebg-preview-1.png
+  Hero/Meals:    https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Grilled-Norwegian-Salmon-2-scaled-1.jpg
+  Breakfast:     https://prontorestaurant.co.ke/wp-content/uploads/2024/11/IMG_4911-1-scaled-1.jpg
+  Acai Bowl:     https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Acai-Bowl-2-2-scaled-1-1024x683.jpg
+  Arosto Pilau:  https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Arosto-with-Pilau-scaled-1-1024x683.jpg
+  Boosters:      https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Hand-Crafted-Boosters-scaled-1.jpg
+  Mocktails:     https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Mocktails-1-scaled-1-1024x683.jpg
+─────────────────────────────────────────────────────────── */
+
+:root{
+  --cream:#f7ede8;
+  --charcoal:#1a0a0d;
+  --espresso:#2a0e14;
+  --maroon:#c0394b;
+  --maroon-light:#e8738a;
+  --maroon-deep:#7a1428;
+  --muted:#9a7880;
+  --border:rgba(192,57,75,.22);
+  --dark:#150609;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--charcoal);color:var(--cream);font-family:'Jost',sans-serif;font-weight:300;cursor:none;overflow-x:hidden}
+
+/* CURSOR */
+#cursor{position:fixed;top:0;left:0;z-index:9999;pointer-events:none}
+.cursor-dot{width:8px;height:8px;background:var(--maroon);border-radius:50%;transform:translate(-50%,-50%)}
+.cursor-ring{position:fixed;top:0;left:0;z-index:9998;pointer-events:none;width:40px;height:40px;border:1px solid rgba(192,57,75,.5);border-radius:50%;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s}
+.cursor-glow{position:fixed;top:0;left:0;z-index:9997;pointer-events:none;width:130px;height:130px;background:radial-gradient(circle,rgba(192,57,75,.13) 0%,transparent 70%);border-radius:50%;transform:translate(-50%,-50%)}
+body.hovering .cursor-ring{width:60px;height:60px;border-color:var(--maroon)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:22px 56px}
+nav::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(21,6,9,.95) 0%,transparent 100%);pointer-events:none}
+.nav-logo{position:relative;z-index:1;height:48px;display:flex;align-items:center}
+.nav-logo img{height:44px;object-fit:contain;filter:brightness(1.1)}
+.nav-links{display:flex;gap:40px;list-style:none;position:relative;z-index:1}
+.nav-links a{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--cream);opacity:.65;text-decoration:none;transition:opacity .3s,color .3s;cursor:none}
+.nav-links a:hover{opacity:1;color:var(--maroon)}
+.nav-cta{position:relative;z-index:1;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:#fff;background:var(--maroon);border:none;padding:12px 26px;cursor:none;font-family:'Jost',sans-serif;font-weight:400;transition:background .3s,box-shadow .4s;text-decoration:none}
+.nav-cta:hover{background:var(--maroon-light);box-shadow:0 0 30px rgba(192,57,75,.45)}
+
+/* HERO */
+#hero{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg-img{position:absolute;inset:0;background:url('https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Grilled-Norwegian-Salmon-2-scaled-1.jpg') center/cover no-repeat;filter:saturate(.7) brightness(.35)}
+.hero-overlay{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 60% 50%,rgba(120,20,40,.55) 0%,transparent 60%),linear-gradient(140deg,rgba(13,3,5,.85) 0%,rgba(26,10,13,.6) 50%,rgba(36,13,18,.75) 100%)}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 24px;max-width:800px}
+.hero-eyebrow{font-size:10px;letter-spacing:.45em;text-transform:uppercase;color:var(--maroon);opacity:0;margin-bottom:28px;display:block}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(64px,10vw,140px);font-weight:300;line-height:.93;color:var(--cream);opacity:0}
+.hero-title em{font-style:italic;color:var(--maroon)}
+.hero-sub{margin-top:26px;font-size:13px;letter-spacing:.13em;color:rgba(247,237,232,.75);opacity:0;line-height:2;max-width:460px;margin-left:auto;margin-right:auto}
+.hero-cta{margin-top:46px;opacity:0;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.btn-primary{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#fff;background:var(--maroon);border:none;padding:15px 38px;cursor:none;font-family:'Jost',sans-serif;font-weight:400;transition:box-shadow .4s,background .3s;text-decoration:none}
+.btn-primary:hover{background:var(--maroon-light);box-shadow:0 0 40px rgba(192,57,75,.55)}
+.btn-ghost{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--cream);background:transparent;border:1px solid rgba(192,57,75,.45);padding:15px 38px;cursor:none;font-family:'Jost',sans-serif;font-weight:300;transition:border-color .3s,color .3s;text-decoration:none}
+.btn-ghost:hover{border-color:var(--maroon);color:var(--maroon)}
+
+/* hero badge */
+.hero-badge{position:absolute;bottom:52px;right:60px;z-index:2;width:104px;height:104px;border-radius:50%;border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;opacity:0;background:rgba(21,6,9,.6);backdrop-filter:blur(6px)}
+.hero-badge .num{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--maroon);line-height:1}
+.hero-badge .lbl{font-size:7px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-align:center;line-height:1.5}
+
+/* floating orbs */
+.hero-float{position:absolute;pointer-events:none;border-radius:50%;overflow:hidden;opacity:0;border:2px solid rgba(192,57,75,.25)}
+.hero-float img{width:100%;height:100%;object-fit:cover}
+.hf1{width:160px;height:160px;top:15%;left:6%}
+.hf2{width:106px;height:106px;top:63%;left:5%}
+.hf3{width:200px;height:200px;top:11%;right:6%}
+.hf4{width:124px;height:124px;top:67%;right:5%}
+
+/* scroll */
+.scroll-indicator{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0}
+.scroll-indicator span{font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.scroll-line{width:1px;height:56px;background:linear-gradient(to bottom,var(--maroon),transparent);animation:scrollPulse 2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* SVG plate */
+.plate-divider{display:flex;justify-content:center;padding:48px;background:var(--espresso)}
+
+/* SECTIONS */
+section{padding:108px 60px}
+.section-label{font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--maroon);margin-bottom:18px;display:block;opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
+.section-label.visible{opacity:1;transform:translateY(0)}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,72px);font-weight:300;line-height:1.06;color:var(--cream);opacity:0;transform:translateY(28px);transition:opacity 1s ease .15s,transform 1s ease .15s}
+.section-title em{font-style:italic;color:var(--maroon)}
+.section-title.visible{opacity:1;transform:translateY(0)}
+
+/* STORY */
+#story{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;background:var(--espresso);position:relative;overflow:hidden}
+#story::before{content:'';position:absolute;top:-80px;right:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(192,57,75,.07) 0%,transparent 70%)}
+.story-visual{position:relative;height:560px;opacity:0;transform:translateX(-40px);transition:opacity 1.2s,transform 1.2s}
+.story-visual.visible{opacity:1;transform:translateX(0)}
+.story-img-main{position:absolute;inset:0;background:url('https://prontorestaurant.co.ke/wp-content/uploads/2024/11/IMG_4911-1-scaled-1.jpg') center/cover;filter:saturate(.9)}
+.story-img-accent{position:absolute;bottom:-28px;right:-28px;width:185px;height:185px;background:url('https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Arosto-with-Pilau-scaled-1-1024x683.jpg') center/cover;border:4px solid var(--espresso)}
+.story-copy{opacity:0;transform:translateX(40px);transition:opacity 1.2s ease .2s,transform 1.2s ease .2s}
+.story-copy.visible{opacity:1;transform:translateX(0)}
+.story-copy p{font-size:14px;line-height:2;color:var(--muted);margin-top:18px}
+.story-stats{display:flex;gap:44px;margin-top:44px;padding-top:44px;border-top:1px solid var(--border)}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:50px;font-weight:300;color:var(--maroon);line-height:1}
+.stat-label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+
+/* MENU LIST */
+#menu-list{background:var(--charcoal)}
+.menu-cols{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:56px}
+.col-heading{font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--maroon);margin-bottom:8px;margin-top:36px;display:block}
+.col-heading:first-child{margin-top:0}
+.menu-item-row{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--border);opacity:0;transform:translateX(-18px);transition:opacity .6s,transform .6s}
+.menu-item-row.visible{opacity:1;transform:translateX(0)}
+.menu-item-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--cream)}
+.menu-item-desc{font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:.04em}
+.menu-item-price{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:var(--maroon);flex-shrink:0;margin-left:28px}
+
+/* MENU CARDS */
+#menu-cards{background:var(--charcoal);padding:0 60px 108px}
+.menu-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:52px}
+.menu-tab{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);padding:13px 26px;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;border-top:none;border-left:none;border-right:none;cursor:none;font-family:'Jost',sans-serif;font-weight:300;transition:color .3s,border-color .3s}
+.menu-tab.active,.menu-tab:hover{color:var(--maroon);border-bottom-color:var(--maroon)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.dish-card{position:relative;overflow:hidden;background:var(--espresso);opacity:0;transform:translateY(48px) rotate(.8deg);cursor:none}
+.dish-card.served{animation:serveIn .8s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes serveIn{to{opacity:1;transform:translateY(0) rotate(0deg)}}
+.dish-img{height:250px;overflow:hidden;position:relative;cursor:none}
+.dish-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1),filter .5s}
+.dish-card:hover .dish-img img{transform:scale(1.08);filter:brightness(1.08) saturate(1.1)}
+.dish-img::after{content:'View';position:absolute;bottom:12px;right:14px;font-size:7px;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:rgba(192,57,75,.88);padding:4px 10px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:2}
+.dish-card:hover .dish-img::after{opacity:1}
+.dish-badge{position:absolute;top:14px;left:14px;font-size:7px;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:var(--maroon);padding:4px 10px;z-index:2}
+.dish-body{padding:24px 26px 28px}
+.dish-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--cream)}
+.dish-desc{font-size:11px;color:var(--muted);line-height:1.8;margin-top:8px}
+.dish-footer{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.dish-price{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--maroon);opacity:0;transform:translateX(-10px);transition:opacity .4s ease .1s,transform .4s ease .1s}
+.dish-card:hover .dish-price{opacity:1;transform:translateX(0)}
+.dish-order{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:var(--maroon);padding:9px 18px;border:none;cursor:none;font-family:'Jost',sans-serif;opacity:0;transform:translateX(10px);transition:opacity .4s ease .15s,transform .4s ease .15s,box-shadow .3s}
+.dish-card:hover .dish-order{opacity:1;transform:translateX(0)}
+.dish-order:hover{box-shadow:0 0 22px rgba(192,57,75,.6)}
+
+/* REEL */
+#highlights{background:var(--charcoal);overflow:hidden;padding:100px 0}
+.highlights-header{padding:0 60px;margin-bottom:56px}
+.reel{display:flex;gap:3px;width:max-content;animation:reelScroll 30s linear infinite}
+.reel:hover{animation-play-state:paused}
+@keyframes reelScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.reel-item{width:300px;height:400px;flex-shrink:0;position:relative;overflow:hidden;cursor:none}
+.reel-item img{width:100%;height:100%;object-fit:cover;transition:filter .5s,transform .8s cubic-bezier(.22,1,.36,1)}
+.reel-item:hover img{filter:brightness(1.1) saturate(1.15);transform:scale(1.04)}
+.reel-item::after{content:'View';position:absolute;bottom:14px;right:14px;font-size:7px;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:rgba(192,57,75,.88);padding:4px 10px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:2}
+.reel-item:hover::after{opacity:1}
+.reel-label{position:absolute;bottom:0;left:0;right:0;padding:36px 20px 20px;background:linear-gradient(to top,rgba(21,6,9,.92) 0%,transparent 100%);font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--cream);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.reel-item:hover .reel-label{opacity:1;transform:translateY(0)}
+
+/* LOCATIONS */
+#locations{background:var(--espresso)}
+.city-label{font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:var(--maroon);margin-top:48px;margin-bottom:16px;display:block;opacity:.85}
+.city-label:first-of-type{margin-top:52px}
+.locations-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.mombasa-grid{grid-template-columns:repeat(2,1fr)}
+.loc-card{background:var(--charcoal);padding:34px 26px;opacity:0;transform:translateY(32px);transition:opacity .7s,transform .7s,background .3s}
+.loc-card.visible{opacity:1;transform:translateY(0)}
+.loc-card:hover{background:var(--maroon-deep)}
+.loc-num{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300;color:var(--maroon);line-height:1;margin-bottom:14px}
+.loc-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--cream);margin-bottom:8px}
+.loc-addr{font-size:11px;color:var(--muted);line-height:1.8;margin-bottom:12px}
+.loc-tel{font-size:11px;color:var(--maroon);letter-spacing:.06em}
+.loc-badge{display:inline-block;margin-top:12px;font-size:8px;letter-spacing:.12em;color:var(--maroon);border:1px solid var(--border);padding:4px 10px}
+.loc-note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:10px}
+.mombasa-card{border-top:2px solid var(--maroon)}
+
+/* REVIEWS */
+#reviews{background:var(--charcoal)}
+.reviews-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:52px}
+.rating-badge{display:inline-flex;align-items:center;gap:14px;padding:16px 26px;border:1px solid var(--border);background:var(--espresso)}
+.rating-badge .big{font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:300;color:var(--maroon);line-height:1}
+.rating-badge .info{font-size:10px;color:var(--muted);letter-spacing:.1em;line-height:1.8}
+.rating-badge .info strong{display:block;color:var(--cream);font-weight:300}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.review-card{background:var(--espresso);padding:34px 28px;opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.review-card.visible{opacity:1;transform:translateY(0)}
+.review-stars{color:var(--maroon);font-size:12px;margin-bottom:16px;letter-spacing:2px}
+.review-text{font-size:13px;color:var(--muted);line-height:1.9;font-style:italic;position:relative;padding-left:22px}
+.review-text::before{content:'\201C';position:absolute;left:0;top:-4px;font-family:'Cormorant Garamond',serif;font-size:40px;color:var(--maroon);line-height:1}
+.review-author{margin-top:20px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--cream)}
+.review-meta{font-size:9px;color:var(--muted);margin-top:3px}
+.review-branch{display:inline-block;margin-top:8px;font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--maroon);border:1px solid var(--border);padding:3px 8px}
+
+/* HOURS */
+#hours{background:var(--espresso)}
+.hours-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.hours-table{margin-top:36px}
+.hours-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border);font-size:12px}
+.hours-row .day{color:var(--muted);letter-spacing:.08em}
+.hours-row .time{color:var(--cream)}
+.hours-note{margin-top:24px;font-size:11px;color:var(--muted);line-height:1.9;letter-spacing:.05em}
+.contact-list{margin-top:36px;display:flex;flex-direction:column;gap:20px}
+.contact-item .clabel{font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--maroon);margin-bottom:4px}
+.contact-item .cval{font-size:14px;color:var(--cream)}
+.contact-item .cval a{color:inherit;text-decoration:none;cursor:none;transition:color .3s}
+.contact-item .cval a:hover{color:var(--maroon)}
+.features-row{font-size:11px;color:var(--muted);line-height:2;margin-top:4px}
+
+/* RESERVATION */
+#reservation{background:var(--charcoal);text-align:center;position:relative;overflow:hidden}
+#reservation::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:580px;height:580px;background:radial-gradient(circle,rgba(192,57,75,.08) 0%,transparent 70%);pointer-events:none}
+.res-inner{position:relative;z-index:1;max-width:600px;margin:0 auto;opacity:0;transform:translateY(36px);transition:opacity 1.2s,transform 1.2s}
+.res-inner.visible{opacity:1;transform:translateY(0)}
+.res-inner p{font-size:14px;color:var(--muted);line-height:1.9;margin-top:20px;margin-bottom:48px}
+.res-form{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:2px}
+.res-input{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--cream);padding:17px 22px;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.06em;outline:none;transition:border-color .3s,background .3s;cursor:none;-webkit-appearance:none;appearance:none}
+.res-input::placeholder{color:var(--muted)}
+.res-input:focus{border-color:var(--maroon);background:rgba(192,57,75,.05)}
+.res-input.full{grid-column:1/-1}
+.res-submit{width:100%;margin-top:2px;background:var(--maroon);color:#fff;border:none;padding:18px;font-family:'Jost',sans-serif;font-size:10px;letter-spacing:.28em;text-transform:uppercase;cursor:none;transition:background .3s,box-shadow .4s}
+.res-submit:hover{background:var(--maroon-light);box-shadow:0 0 48px rgba(192,57,75,.38)}
+
+/* FOOTER */
+footer{background:var(--dark);padding:52px 60px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);flex-wrap:wrap;gap:24px}
+.footer-logo img{height:38px;object-fit:contain;opacity:.85;filter:brightness(1.1)}
+.footer-copy{font-size:10px;color:var(--muted);letter-spacing:.07em;line-height:1.9}
+.footer-links{display:flex;gap:24px}
+.footer-links a{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s;cursor:none}
+.footer-links a:hover{color:var(--maroon)}
+
+/* LIGHTBOX */
+#lightbox{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s}
+#lightbox.open{opacity:1;pointer-events:all}
+.lb-backdrop{position:absolute;inset:0;background:rgba(15,3,6,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.lb-stage{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;transform:scale(.92) translateY(18px);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+#lightbox.open .lb-stage{transform:scale(1) translateY(0)}
+#lbImg{max-width:72vw;max-height:66vh;object-fit:contain;box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 0 1px rgba(192,57,75,.15);transition:opacity .22s}
+#lbImg.switching{opacity:0}
+.lb-meta{margin-top:22px;text-align:center}
+.lb-name{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:var(--cream)}
+.lb-desc{font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:.07em;line-height:1.7}
+.lb-price{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--maroon);margin-top:7px}
+.lb-close{position:absolute;top:26px;right:34px;z-index:3;background:none;border:1px solid rgba(192,57,75,.35);color:var(--cream);font-size:17px;width:42px;height:42px;border-radius:50%;cursor:none;display:flex;align-items:center;justify-content:center;transition:border-color .3s,background .3s,transform .3s}
+.lb-close:hover{border-color:var(--maroon);background:rgba(192,57,75,.15);transform:rotate(90deg)}
+.lb-arrow{position:absolute;top:50%;z-index:3;background:none;border:1px solid rgba(192,57,75,.3);color:var(--cream);font-size:18px;width:50px;height:50px;border-radius:50%;cursor:none;display:flex;align-items:center;justify-content:center;transform:translateY(-50%);transition:border-color .3s,background .3s}
+.lb-prev{left:24px}.lb-next{right:24px}
+.lb-arrow:hover{border-color:var(--maroon);background:rgba(192,57,75,.15)}
+.lb-counter{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);z-index:3}
+
+@media(max-width:900px){
+  nav{padding:16px 20px}.nav-links{display:none}
+  section,#menu-cards,#hours{padding:68px 20px}
+  #story,.hours-inner{grid-template-columns:1fr;gap:36px}
+  .menu-grid,.reviews-grid,.locations-grid,.mombasa-grid,.menu-cols{grid-template-columns:1fr!important}
+  .res-form{grid-template-columns:1fr}
+  footer{flex-direction:column;text-align:center}
+  .hf1,.hf2,.hf3,.hf4{display:none}
+  .hero-badge{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"><div class="cursor-dot"></div></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" aria-hidden="true">
+  <div class="lb-backdrop"></div>
+  <button class="lb-close" id="lbClose">&#x2715;</button>
+  <button class="lb-arrow lb-prev" id="lbPrev">&#8592;</button>
+  <button class="lb-arrow lb-next" id="lbNext">&#8594;</button>
+  <div class="lb-stage">
+    <img id="lbImg" src="" alt=""/>
+    <div class="lb-meta">
+      <div class="lb-name" id="lbName"></div>
+      <div class="lb-desc" id="lbDesc"></div>
+      <div class="lb-price" id="lbPrice"></div>
+    </div>
+  </div>
+  <div class="lb-counter" id="lbCounter"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/pronto_restaurant_dark__1_-removebg-preview-1.png" alt="Pronto Restaurant"/>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#story">About</a></li>
+    <li><a href="#menu-list">Menu</a></li>
+    <li><a href="#locations">Locations</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#reservation">Reserve</a></li>
+  </ul>
+  <a href="#reservation" class="nav-cta">Reserve a Table</a>
+</nav>
+
+<!-- HERO — real Pronto salmon image as background -->
+<section id="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-overlay"></div>
+
+  <!-- floating orbs using real Pronto food images -->
+  <div class="hero-float hf1">
+    <img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Acai-Bowl-2-2-scaled-1-1024x683.jpg" alt="Açaí Bowl"/>
+  </div>
+  <div class="hero-float hf2">
+    <img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Mocktails-1-scaled-1-1024x683.jpg" alt="Mocktails"/>
+  </div>
+  <div class="hero-float hf3">
+    <img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Arosto-with-Pilau-scaled-1-1024x683.jpg" alt="Arosto with Pilau"/>
+  </div>
+  <div class="hero-float hf4">
+    <img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Hand-Crafted-Boosters-scaled-1.jpg" alt="Boosters"/>
+  </div>
+
+  <div class="hero-content">
+    <span class="hero-eyebrow">Nairobi &nbsp;·&nbsp; Mombasa &nbsp;·&nbsp; Est. 2007</span>
+    <h1 class="hero-title">Fresh <em>flavours,</em><br>vibrant soul.</h1>
+    <p class="hero-sub">Kenya's home for African, Somali &amp; Continental cuisines — four branches in Nairobi CBD and two on the Mombasa coast, open every day 6 AM – 10 PM.</p>
+    <div class="hero-cta">
+      <a href="#menu-list" class="btn-primary">Explore Menu</a>
+      <a href="#story" class="btn-ghost">Our Story</a>
+    </div>
+  </div>
+
+  <div class="hero-badge" id="heroBadge">
+    <span class="num">4.4</span>
+    <span class="lbl">TripAdvisor<br>Rating</span>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- SVG PLATE DIVIDER -->
+<div class="plate-divider">
+  <svg width="110" height="110" viewBox="0 0 120 120" fill="none">
+    <circle class="plate-outer" cx="60" cy="60" r="56" stroke="#c0394b" stroke-width=".75" opacity=".4"/>
+    <circle class="plate-mid"   cx="60" cy="60" r="44" stroke="#c0394b" stroke-width=".5"  opacity=".3"/>
+    <circle class="plate-inner" cx="60" cy="60" r="28" stroke="#c0394b" stroke-width=".5"  opacity=".5"/>
+    <g class="plate-fork">
+      <line x1="50" y1="38" x2="50" y2="82" stroke="#c0394b" stroke-width=".75" opacity=".6"/>
+      <line x1="47" y1="38" x2="47" y2="50" stroke="#c0394b" stroke-width=".75" opacity=".6"/>
+      <line x1="53" y1="38" x2="53" y2="50" stroke="#c0394b" stroke-width=".75" opacity=".6"/>
+    </g>
+    <g class="plate-knife">
+      <line x1="70" y1="38" x2="70" y2="82" stroke="#c0394b" stroke-width=".75" opacity=".6"/>
+      <path d="M70 38 Q75 44 70 52" stroke="#c0394b" stroke-width=".75" fill="none" opacity=".6"/>
+    </g>
+  </svg>
+</div>
+
+<!-- STORY — real Pronto images -->
+<section id="story">
+  <div class="story-visual">
+    <div class="story-img-main"></div><!-- IMG_4911 breakfast photo -->
+    <div class="story-img-accent"></div><!-- Arosto with Pilau -->
+  </div>
+  <div class="story-copy">
+    <span class="section-label">Our Story</span>
+    <h2 class="section-title">Nairobi's<br>favourite<br><em>table.</em></h2>
+    <p>Pronto opened its first location in 2007 in Nairobi's Central Business District with a simple promise — ingredient-led cuisines, impeccable service, and a welcoming space for everyone from breakfast through dinner.</p>
+    <p>From a single CBD spot we grew to four Nairobi branches and one branch in Mombasa coast — Nyali Mall (Links Road) with an amazing atmosphere, scenic views, and the warm hospitality that defines Pronto.</p>
+    <p>We blend African, Somali, Arabic, and Continental cuisines — fresh, high-quality ingredients and a relentless drive for customer satisfaction that has become our trademark.</p>
+    <div class="story-stats">
+      <div><div class="stat-num" data-target="18">0</div><div class="stat-label">Years open</div></div>
+      <div><div class="stat-num" data-target="5">0</div><div class="stat-label">Locations</div></div>
+      <div><div class="stat-num" data-target="4">0</div><div class="stat-label">Nairobi branches</div></div>
+    </div>
+    <div><div class="stat-num" data-target="1">0</div><div class="stat-label">Coast branch</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU LIST — real items from prontorestaurant.co.ke -->
+<section id="menu-list">
+  <span class="section-label">Our Menu</span>
+  <h2 class="section-title">A diverse menu<br>for every <em>craving.</em></h2>
+  <div class="menu-cols">
+    <div>
+      <span class="col-heading">Breakfast</span>
+      <div class="menu-item-row si"><div><div class="menu-item-name">Scottish Breakfast</div><div class="menu-item-desc">Eggs, sausage, baked beans, grilled tomato, toast</div></div><div class="menu-item-price">KES 950</div></div>
+      <div class="menu-item-row si"><div><div class="menu-item-name">Skillet Shakshuka</div><div class="menu-item-desc">Poached eggs in spiced tomato &amp; pepper sauce</div></div><div class="menu-item-price">KES 780</div></div>
+      <div class="menu-item-row si"><div><div class="menu-item-name">Açaí Bowl</div><div class="menu-item-desc">Blended açaí, granola, fresh fruit, honey drizzle</div></div><div class="menu-item-price">KES 850</div></div>
+      <div class="menu-item-row si"><div><div class="menu-item-name">French Press Coffee</div><div class="menu-item-desc">Single-origin Kenyan AA French press</div></div><div class="menu-item-price">KES 380</div></div>
+
+      <span class="col-heading">Mains</span>
+      <div class="menu-item-row si"><div><div class="menu-item-name">Grilled Norwegian Salmon</div><div class="menu-item-desc">Herb butter, seasonal vegetables, lemon</div></div><div class="menu-item-price">KES 1,850</div></div>
+      <div class="menu-item-row si"><div><div class="menu-item-name">Arosto with Pilau</div><div class="menu-item-desc">Slow-roasted goat, fragrant East African spiced rice</div></div><div class="menu-item-price">KES 1,200</div></div>
+      <div class="menu-item-row si"><div><div class="menu-item-name">Classic Tacos</div><div class="menu-item-desc">Seasoned beef or chicken, salsa, guacamole</div></div><div class="menu-item-price">KES 980</div></div>
+      <div class="menu-item-row si"><div><div class="menu-item-name">Yakisoba Ramen</div><div class="menu-item-desc">Stir-fried noodles, rich broth, fresh vegetables</div></div><div class="menu-item-price">KES 1,050</div></div>
+    </div>
+    <div>
+      <span class="col-heading">Salads &amp; Light Bites</span>
+      <div class="menu-item-row si"><div><div class="menu-item-name">Arabian Quinoa Salad</div><div class="menu-item-desc">Quinoa, cucumber, mint, pomegranate, tahini</div></div><div class="menu-item-price">KES 920</div></div>
+      <div class="menu-item-row si"><div><div class="menu-item-name">Caesar Salad</div><div class="menu-item-desc">Crisp romaine, parmesan, croutons, house dressing</div></div><div class="menu-item-price">KES 840</div></div>
+      <div class="menu-item-row si"><div><div class="menu-item-name">Hawaii Burger</div><div class="menu-item-desc">Beef patty, pineapple, cheese, special sauce, brioche</div></div><div class="menu-item-price">KES 1,100</div></div>
+      <div class="menu-item-row si"><div><div class="menu-item-name">Steak Sandwich</div><div class="menu-item-desc">Grilled sirloin, caramelised onion, toasted ciabatta</div></div><div class="menu-item-price">KES 1,350</div></div>
+
+      <span class="col-heading">Drinks</span>
+      <div class="menu-item-row si"><div><div class="menu-item-name">Caribbean Royal</div><div class="menu-item-desc">Coconut milk, tropical fruits — most-ordered drink</div></div><div class="menu-item-price">KES 620</div></div>
+      <div class="menu-item-row si"><div><div class="menu-item-name">Handcrafted Boosters</div><div class="menu-item-desc">Cold-pressed ginger, turmeric &amp; green shots</div></div><div class="menu-item-price">KES 480</div></div>
+      <div class="menu-item-row si"><div><div class="menu-item-name">Healthy Seccos</div><div class="menu-item-desc">Sparkling wellness drinks, seasonal blends</div></div><div class="menu-item-price">KES 520</div></div>
+      <div class="menu-item-row si"><div><div class="menu-item-name">Mocktails &amp; Nojitos</div><div class="menu-item-desc">Rotating alcohol-free handcrafted cocktails</div></div><div class="menu-item-price">KES 580</div></div>
+
+      <span class="col-heading">Desserts</span>
+      <div class="menu-item-row si"><div><div class="menu-item-name">Fudge Session</div><div class="menu-item-desc">Warm fudge cake, vanilla cream, caramel drizzle</div></div><div class="menu-item-price">KES 650</div></div>
+      <div class="menu-item-row si"><div><div class="menu-item-name">Marble Blondy</div><div class="menu-item-desc">Marble blondie, white chocolate, berry compote</div></div><div class="menu-item-price">KES 620</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU CARDS — all using real prontorestaurant.co.ke images -->
+<section id="menu-cards">
+  <div class="menu-tabs">
+    <button class="menu-tab active" data-cat="all">All</button>
+    <button class="menu-tab" data-cat="breakfast">Breakfast</button>
+    <button class="menu-tab" data-cat="mains">Mains</button>
+    <button class="menu-tab" data-cat="drinks">Drinks</button>
+    <button class="menu-tab" data-cat="desserts">Desserts</button>
+  </div>
+  <div class="menu-grid">
+    <div class="dish-card" data-cat="breakfast">
+      <div class="dish-img">
+        <img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/IMG_4911-1-scaled-1.jpg" alt="Scottish Breakfast" loading="lazy"/>
+        <span class="dish-badge">Bestseller</span>
+      </div>
+      <div class="dish-body">
+        <div class="dish-name">Scottish Breakfast</div>
+        <div class="dish-desc">Eggs your way, sausage, baked beans, grilled tomato &amp; buttered toast</div>
+        <div class="dish-footer"><div class="dish-price">KES 950</div><button class="dish-order">Order Now</button></div>
+      </div>
+    </div>
+    <div class="dish-card" data-cat="breakfast">
+      <div class="dish-img">
+        <img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Acai-Bowl-2-2-scaled-1-1024x683.jpg" alt="Açaí Bowl" loading="lazy"/>
+        <span class="dish-badge">Healthy</span>
+      </div>
+      <div class="dish-body">
+        <div class="dish-name">Açaí Bowl</div>
+        <div class="dish-desc">Blended açaí base, house granola, fresh seasonal fruit &amp; honey</div>
+        <div class="dish-footer"><div class="dish-price">KES 850</div><button class="dish-order">Order Now</button></div>
+      </div>
+    </div>
+    <div class="dish-card" data-cat="mains">
+      <div class="dish-img">
+        <img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Grilled-Norwegian-Salmon-2-scaled-1.jpg" alt="Grilled Salmon" loading="lazy"/>
+        <span class="dish-badge">Chef's Pick</span>
+      </div>
+      <div class="dish-body">
+        <div class="dish-name">Grilled Norwegian Salmon</div>
+        <div class="dish-desc">Atlantic salmon fillet, herb butter, seasonal greens, fresh lemon</div>
+        <div class="dish-footer"><div class="dish-price">KES 1,850</div><button class="dish-order">Order Now</button></div>
+      </div>
+    </div>
+    <div class="dish-card" data-cat="mains">
+      <div class="dish-img">
+        <img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Arosto-with-Pilau-scaled-1-1024x683.jpg" alt="Arosto with Pilau" loading="lazy"/>
+        <span class="dish-badge">Signature</span>
+      </div>
+      <div class="dish-body">
+        <div class="dish-name">Arosto with Pilau</div>
+        <div class="dish-desc">Slow-roasted goat with fragrant East African spiced rice — a Pronto classic</div>
+        <div class="dish-footer"><div class="dish-price">KES 1,200</div><button class="dish-order">Order Now</button></div>
+      </div>
+    </div>
+    <div class="dish-card" data-cat="drinks">
+      <div class="dish-img">
+        <img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Hand-Crafted-Boosters-scaled-1.jpg" alt="Handcrafted Boosters" loading="lazy"/>
+        <span class="dish-badge">Healthy</span>
+      </div>
+      <div class="dish-body">
+        <div class="dish-name">Handcrafted Boosters</div>
+        <div class="dish-desc">Cold-pressed ginger, turmeric &amp; spirulina green shots — energise your day</div>
+        <div class="dish-footer"><div class="dish-price">KES 480</div><button class="dish-order">Order Now</button></div>
+      </div>
+    </div>
+    <div class="dish-card" data-cat="drinks">
+      <div class="dish-img">
+        <img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Mocktails-1-scaled-1-1024x683.jpg" alt="Mocktails" loading="lazy"/>
+        <span class="dish-badge">Guest Fave</span>
+      </div>
+      <div class="dish-body">
+        <div class="dish-name">Mocktails &amp; Nojitos</div>
+        <div class="dish-desc">Handcrafted alcohol-free cocktails — rotating seasonal flavours</div>
+        <div class="dish-footer"><div class="dish-price">KES 580</div><button class="dish-order">Order Now</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REEL — all real Pronto images -->
+<section id="highlights">
+  <div class="highlights-header">
+    <span class="section-label">Food Highlights</span>
+    <h2 class="section-title">Bold, vibrant,<br><em>unforgettable.</em></h2>
+  </div>
+  <div class="reel" id="reel">
+    <div class="reel-item"><img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/IMG_4911-1-scaled-1.jpg" alt="Breakfast"/><div class="reel-label">Nairobi Breakfast</div></div>
+    <div class="reel-item"><img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Grilled-Norwegian-Salmon-2-scaled-1.jpg" alt="Salmon"/><div class="reel-label">Grilled Salmon</div></div>
+    <div class="reel-item"><img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Arosto-with-Pilau-scaled-1-1024x683.jpg" alt="Arosto"/><div class="reel-label">Arosto with Pilau</div></div>
+    <div class="reel-item"><img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Acai-Bowl-2-2-scaled-1-1024x683.jpg" alt="Acai Bowl"/><div class="reel-label">Açaí Bowl</div></div>
+    <div class="reel-item"><img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Hand-Crafted-Boosters-scaled-1.jpg" alt="Boosters"/><div class="reel-label">Handcrafted Boosters</div></div>
+    <div class="reel-item"><img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Mocktails-1-scaled-1-1024x683.jpg" alt="Mocktails"/><div class="reel-label">Mocktails &amp; Nojitos</div></div>
+    <!-- duplicates for seamless loop -->
+    <div class="reel-item"><img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/IMG_4911-1-scaled-1.jpg" alt="Breakfast"/><div class="reel-label">Nairobi Breakfast</div></div>
+    <div class="reel-item"><img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Grilled-Norwegian-Salmon-2-scaled-1.jpg" alt="Salmon"/><div class="reel-label">Grilled Salmon</div></div>
+    <div class="reel-item"><img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Arosto-with-Pilau-scaled-1-1024x683.jpg" alt="Arosto"/><div class="reel-label">Arosto with Pilau</div></div>
+    <div class="reel-item"><img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Acai-Bowl-2-2-scaled-1-1024x683.jpg" alt="Acai Bowl"/><div class="reel-label">Açaí Bowl</div></div>
+    <div class="reel-item"><img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Hand-Crafted-Boosters-scaled-1.jpg" alt="Boosters"/><div class="reel-label">Handcrafted Boosters</div></div>
+    <div class="reel-item"><img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/Mocktails-1-scaled-1-1024x683.jpg" alt="Mocktails"/><div class="reel-label">Mocktails &amp; Nojitos</div></div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section id="locations">
+  <span class="section-label">Find Us</span>
+  <h2 class="section-title">Nairobi &amp;<br><em>Mombasa.</em></h2>
+
+  <span class="city-label">— Nairobi CBD</span>
+  <div class="locations-grid">
+    <div class="loc-card"><div class="loc-num">01</div><div class="loc-name">Aga Khan Walk</div><div class="loc-addr">Aga Khan Walk<br>Nairobi CBD, Kenya</div><div class="loc-tel">+254 714 999 666</div></div>
+    <div class="loc-card"><div class="loc-num">02</div><div class="loc-name">Standard Street</div><div class="loc-addr">Standard Street<br>Nairobi CBD, Kenya</div><div class="loc-tel">+254 711 151 515</div></div>
+    <div class="loc-card"><div class="loc-num">03</div><div class="loc-name">Kimathi Street</div><div class="loc-addr">Opposite Corner House<br>Kimathi St, CBD</div><div class="loc-tel">+254 707 900 900</div></div>
+    <div class="loc-card"><div class="loc-num">04</div><div class="loc-name">Wabera / St Ellis</div><div class="loc-addr">Wabera Street<br>St Ellis Building, CBD</div><div class="loc-tel">+254 712 222 666</div></div>
+  </div>
+
+  <span class="city-label">— Mombasa Coast</span>
+  <div class="locations-grid mombasa-grid">
+    <div class="loc-card mombasa-card">
+      <div class="loc-num">05</div>
+      <div class="loc-name">Nyali — Links Road</div>
+      <div class="loc-addr">Basic Nyali Mall, Links Road<br>Mombasa 80100, Kenya</div>
+      <div class="loc-tel">+254 715 666 616</div>
+      <div class="loc-badge">★★★★★ &nbsp;5.0 on TripAdvisor · #64 of 202 in Mombasa</div>
+      <p class="loc-note">Ample &amp; secure parking · Private dining · African, Arabic &amp; Grill cuisines · Breakfast through late night</p>
+    </div>
+   </section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-top">
+    <div>
+      <span class="section-label">Guest Reviews</span>
+      <h2 class="section-title">What Kenya<br><em>is saying.</em></h2>
+    </div>
+    <div class="rating-badge">
+      <span class="big">4.4</span>
+      <div class="info">
+        <strong>TripAdvisor Rating</strong>
+        37 reviews<br>#135 of 1,080 in Nairobi<br>5.0 ★ in Mombasa
+      </div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Amazing experience at the St. Ellis branch! The food was absolutely delicious — fresh, flavorful, perfectly cooked. I especially loved the goat meat platter. The atmosphere was cozy. Definitely one of my favourite spots in Nairobi!</div>
+      <div class="review-author">MO44444</div>
+      <div class="review-meta">June 2025 &nbsp;·&nbsp; Friends</div>
+      <span class="review-branch">Wabera / St Ellis</span>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Started with the Caesar salad — fresh, crisp, full of flavor. Had the Trixie and my partner went with the Caribbean Royal; both absolutely delicious. Service from Martin was top-notch. Everything was perfect from start to finish!</div>
+      <div class="review-author">Sarah N</div>
+      <div class="review-meta">May 2025 &nbsp;·&nbsp; Couples</div>
+      <span class="review-branch">Nairobi CBD</span>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Don't be mistaken by the ambience — once the food comes to the table there's no time for niceties! Matchless quality authentic Afro-Arab cuisine. I rate this at the very top. Try the African and Arabian items — you will not be disappointed!</div>
+      <div class="review-author">Azhar K, Watamu</div>
+      <div class="review-meta">February 2025 &nbsp;·&nbsp; Couples</div>
+      <span class="review-branch">Nairobi CBD</span>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Great African cuisine with good ambience and impeccable service — especially from waiter Martin Oloo at Pronto Mombasa Links Road. The food was outstanding and the whole evening felt truly special. We will absolutely be back.</div>
+      <div class="review-author">TripAdvisor Guest</div>
+      <div class="review-meta">2024 &nbsp;·&nbsp; Dinner</div>
+      <span class="review-branch">Mombasa — Links Road</span>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">First time taking my family to Pronto Nyali. Their food was delish and the portions were the biggest! The service was great — clean place. Our server Douglas Obao was super nice, professional and efficient. We will surely come back!</div>
+      <div class="review-author">Sweetp Diamond, California</div>
+      <div class="review-meta">September 2024 &nbsp;·&nbsp; Family</div>
+      <span class="review-branch">Mombasa — Nyali</span>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">For me, Pronto is more like home-cooked meals made with love! I love the service delivery and the wide range of dishes. My family has loved this place since day one — our absolute go-to spot. Totally worth every penny.</div>
+      <div class="review-author">Miriam W, Nairobi</div>
+      <div class="review-meta">March 2023 &nbsp;·&nbsp; Family</div>
+      <span class="review-branch">Nairobi CBD</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS & CONTACT -->
+<section id="hours">
+  <div class="hours-inner">
+    <div>
+      <span class="section-label">Opening Hours (Nairobi Branches)</span>
+      <h2 class="section-title">Open every<br><em>day.</em></h2>
+      <div class="hours-table">
+        <div class="hours-row"><span class="day">Monday – Friday</span><span class="time">6:00 AM – 10:00 PM</span></div>
+        <div class="hours-row"><span class="day">Saturday</span><span class="time">6:00 AM – 10:00 PM</span></div>
+        <div class="hours-row"><span class="day">Sunday</span><span class="time">6:00 AM – 10:00 PM</span></div>
+      </div>
+      <p class="hours-note">Breakfast from 6:00 AM · Lunch from 12:00 PM · Dinner until 10:00 PM<br>Walk-ins always welcome · Reservations recommended for groups</p>
+    </div>
+    <div>
+      <span class="section-label">Opening Hours (Mombasa Branch)</span>
+      <h2 class="section-title">Open every<br><em>day.</em></h2>
+      <div class="hours-table">
+        <div class="hours-row"><span class="day">Monday – Friday</span><span class="time">6:00 AM – 12:00 PM</span></div>
+        <div class="hours-row"><span class="day">Saturday</span><span class="time">6:00 AM – 12:00 PM</span></div>
+        <div class="hours-row"><span class="day">Sunday</span><span class="time">6:00 AM – 12:00 PM</span></div>
+      </div>
+    <div>
+      <span class="section-label">Contact Us</span>
+      <h2 class="section-title">Get in<br><em>touch.</em></h2>
+      <div class="contact-list">
+        <div class="contact-item"><div class="clabel">Main Line</div><div class="cval"><a href="tel:+254718047962">+254 718 047 962</a></div></div>
+        <div class="contact-item"><div class="clabel">Email</div><div class="cval"><a href="mailto:info@prontorestaurant.co.ke">info@prontorestaurant.co.ke</a></div></div>
+        <div class="contact-item"><div class="clabel">Website</div><div class="cval"><a href="https://prontorestaurant.co.ke" target="_blank">prontorestaurant.co.ke</a></div></div>
+        <div class="contact-item"><div class="clabel">Delivery</div><div class="cval" style="font-size:13px">Available on <strong style="color:var(--cream);font-weight:300">Glovo</strong> &amp; <strong style="color:var(--cream);font-weight:300">Uber Eats</strong></div></div>
+        <div class="contact-item"><div class="clabel">Payments</div><div class="cval" style="font-size:13px">Cash · M-Pesa · Credit &amp; Debit Cards</div></div>
+        <div class="contact-item"><div class="clabel">Features</div><div class="features-row">Free WiFi · Outdoor Seating · Private Dining · Family Friendly<br>Vegetarian Options · Halal · Parking (Mombasa branches)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reservation">
+  <div class="res-inner">
+    <span class="section-label">Make a Reservation</span>
+    <h2 class="section-title">Your table<br>is always <em>ready.</em></h2>
+    <p>Walk-ins are always welcome across all six locations. For groups, corporate lunches, or special occasions we recommend reserving ahead.</p>
+    <div class="res-form">
+      <input class="res-input" type="text" placeholder="Your Name"/>
+      <input class="res-input" type="email" placeholder="Email Address"/>
+      <input class="res-input" type="tel" placeholder="+254 7xx xxx xxx"/>
+      <input class="res-input" type="date"/>
+      <input class="res-input" type="time"/>
+      <input class="res-input" type="number" placeholder="Number of Guests" min="1" max="50"/>
+      <select class="res-input">
+        <option value="" disabled selected>Select Location</option>
+        <optgroup label="Nairobi CBD">
+          <option>Aga Khan Walk</option>
+          <option>Standard Street</option>
+          <option>Kimathi Street</option>
+          <option>Wabera / St Ellis</option>
+        </optgroup>
+        <optgroup label="Mombasa Coast">
+          <option>Nyali — Links Road(Quickmart)</option>
+        </optgroup>
+      </select>
+      <input class="res-input" type="text" placeholder="Occasion (optional)"/>
+      <textarea class="res-input full" rows="3" placeholder="Special requests or dietary requirements…"></textarea>
+    </div>
+    <button class="res-submit">Request Reservation</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <img src="https://prontorestaurant.co.ke/wp-content/uploads/2024/11/pronto_restaurant_dark__1_-removebg-preview-1.png" alt="Pronto Restaurant"/>
+  </div>
+  <div class="footer-copy">
+    <strong style="color:var(--cream);font-weight:300">Nairobi:</strong> Aga Khan Walk · Standard St · Kimathi St · Wabera St<br>
+    <strong style="color:var(--cream);font-weight:300">Mombasa:</strong> Nyali Mall Links Rd · Quickmart Nyali<br>
+    +254 718 047 962 &nbsp;·&nbsp; info@prontorestaurant.co.ke &nbsp;·&nbsp; © 2025 Pronto Restaurant
+  </div>
+  <div class="footer-links">
+    <a href="https://www.instagram.com/pronto_restaurant254/" target="_blank">Instagram</a>
+    <a href="https://www.facebook.com/Pronto254/" target="_blank">Facebook</a>
+    <a href="https://www.tripadvisor.com/Restaurant_Review-g294207-d18195106-Reviews-Pronto_Restaurant-Nairobi.html" target="_blank">TripAdvisor</a>
+  </div>
+</footer>
+
+<script>
+/* ─── CURSOR ─── */
+const cursorDot  = document.querySelector('.cursor-dot');
+const cursorRing = document.getElementById('cursorRing');
+const cursorGlow = document.getElementById('cursorGlow');
+let mx=0,my=0,rx=0,ry=0,gx=0,gy=0;
+document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; cursorDot.style.left=mx+'px'; cursorDot.style.top=my+'px'; });
+(function lerpCursor(){
+  rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+  gx+=(mx-gx)*.07; gy+=(my-gy)*.07;
+  cursorRing.style.left=rx+'px'; cursorRing.style.top=ry+'px';
+  cursorGlow.style.left=gx+'px'; cursorGlow.style.top=gy+'px';
+  requestAnimationFrame(lerpCursor);
+})();
+document.querySelectorAll('a,button,.dish-card,.reel-item,.menu-tab,.loc-card,.review-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hovering'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hovering'));
+});
+
+/* ─── HERO ENTRANCE ─── */
+window.addEventListener('load',()=>{
+  anime({targets:'.hero-eyebrow', opacity:[0,1],translateY:[20,0],duration:1000,easing:'easeOutExpo',delay:400});
+  anime({targets:'.hero-title',   opacity:[0,1],translateY:[40,0],duration:1200,easing:'easeOutExpo',delay:700});
+  anime({targets:'.hero-sub',     opacity:[0,.85],translateY:[20,0],duration:1000,easing:'easeOutExpo',delay:1000});
+  anime({targets:'.hero-cta',     opacity:[0,1],translateY:[20,0],duration:900, easing:'easeOutExpo',delay:1300});
+  anime({targets:'.scroll-indicator',opacity:[0,1],duration:800,delay:1800,easing:'easeOutExpo'});
+  anime({targets:'#heroBadge',    opacity:[0,.92],scale:[.8,1],duration:1000,delay:1600,easing:'easeOutExpo'});
+
+  document.querySelectorAll('.hero-float').forEach((el,i)=>{
+    anime({targets:el,opacity:[0,.55],scale:[.85,1],translateY:[30,0],duration:1400,delay:900+i*200,easing:'easeOutExpo'});
+    anime({targets:el,translateY:[0,-16+(i%2===0?0:-8)],duration:4200+i*600,direction:'alternate',loop:true,easing:'easeInOutSine',delay:2200+i*200});
+  });
+  anime({targets:'.plate-outer,.plate-mid,.plate-inner',strokeDashoffset:[anime.setDashoffset,0],opacity:[0,1],duration:2000,delay:anime.stagger(300,{start:800}),easing:'easeInOutCubic'});
+  anime({targets:'.plate-fork line,.plate-knife line,.plate-knife path',opacity:[0,.6],translateY:[10,0],duration:800,delay:anime.stagger(80,{start:1600}),easing:'easeOutExpo'});
+});
+
+/* ─── SCROLL PARALLAX ─── */
+window.addEventListener('scroll',()=>{
+  const sy=window.scrollY;
+  document.querySelectorAll('.hero-float').forEach((el,i)=>{
+    el.style.transform=`translateY(${sy*.08*(i%2===0?-1:1)*(i+1)}px)`;
+  });
+});
+
+/* ─── SVG ROTATION ─── */
+anime({targets:'.plate-outer',rotate:'1turn', duration:40000,loop:true,easing:'linear'});
+anime({targets:'.plate-mid',  rotate:'-1turn',duration:28000,loop:true,easing:'linear'});
+
+/* ─── GENERIC OBSERVER ─── */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('visible');obs.unobserve(e.target)});
+},{threshold:.15});
+document.querySelectorAll('.section-label,.section-title').forEach(el=>obs.observe(el));
+
+/* ─── STORY ─── */
+const storyV=document.querySelector('.story-visual');
+const storyC=document.querySelector('.story-copy');
+if(storyV) new IntersectionObserver(entries=>{
+  if(!entries[0].isIntersecting)return;
+  storyV.classList.add('visible'); storyC&&storyC.classList.add('visible');
+  document.querySelectorAll('[data-target]').forEach(s=>{
+    anime({targets:s,innerHTML:[0,+s.dataset.target],round:1,duration:2000,easing:'easeOutExpo',delay:400});
+  });
+},{threshold:.2}).observe(storyV);
+
+/* ─── DISH CARDS ─── */
+const cardObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const idx=Array.from(e.target.parentElement.children).indexOf(e.target);
+    setTimeout(()=>e.target.classList.add('served'),idx*130);
+    cardObs.unobserve(e.target);
+  });
+},{threshold:.1});
+document.querySelectorAll('.dish-card').forEach(c=>cardObs.observe(c));
+
+/* ─── MENU ROWS ─── */
+const allRows=document.querySelectorAll('.menu-item-row.si');
+if(allRows[0]) new IntersectionObserver(entries=>{
+  if(!entries[0].isIntersecting)return;
+  allRows.forEach((r,i)=>setTimeout(()=>r.classList.add('visible'),i*65));
+},{threshold:.05}).observe(allRows[0]);
+
+/* ─── LOCATION CARDS ─── */
+const locCards=document.querySelectorAll('.loc-card');
+if(locCards[0]) new IntersectionObserver(entries=>{
+  if(!entries[0].isIntersecting)return;
+  locCards.forEach((c,i)=>setTimeout(()=>c.classList.add('visible'),i*100));
+},{threshold:.1}).observe(locCards[0]);
+
+/* ─── REVIEW CARDS ─── */
+const revCards=document.querySelectorAll('.review-card');
+if(revCards[0]) new IntersectionObserver(entries=>{
+  if(!entries[0].isIntersecting)return;
+  revCards.forEach((c,i)=>setTimeout(()=>c.classList.add('visible'),i*100));
+},{threshold:.1}).observe(revCards[0]);
+
+/* ─── RESERVATION ─── */
+const resI=document.querySelector('.res-inner');
+if(resI) new IntersectionObserver(entries=>{
+  if(!entries[0].isIntersecting)return; resI.classList.add('visible');
+},{threshold:.2}).observe(resI);
+
+/* ─── MENU TABS ─── */
+document.querySelectorAll('.menu-tab').forEach(tab=>{
+  tab.addEventListener('click',function(){
+    document.querySelectorAll('.menu-tab').forEach(t=>t.classList.remove('active'));
+    this.classList.add('active');
+    const cat=this.dataset.cat;
+    document.querySelectorAll('.dish-card').forEach((card,i)=>{
+      const show=cat==='all'||card.dataset.cat===cat;
+      if(show){
+        card.style.display='';
+        setTimeout(()=>anime({targets:card,opacity:[0,1],translateY:[28,0],rotate:[.5,0],duration:580,easing:'easeOutExpo',delay:i*75}),10);
+      } else {
+        anime({targets:card,opacity:[1,0],translateY:[0,-8],duration:280,easing:'easeInExpo',complete:()=>{card.style.display='none'}});
+      }
+    });
+  });
+});
+
+/* ─── LIGHTBOX ─── */
+(function(){
+  const lb=document.getElementById('lightbox');
+  const lbImg=document.getElementById('lbImg');
+  const lbName=document.getElementById('lbName');
+  const lbDesc=document.getElementById('lbDesc');
+  const lbPrice=document.getElementById('lbPrice');
+  const lbCtr=document.getElementById('lbCounter');
+  let gallery=[], current=0;
+
+  function buildGallery(){
+    gallery=[];
+    document.querySelectorAll('.dish-card').forEach(card=>{
+      const img=card.querySelector('.dish-img img');
+      if(!img)return;
+      gallery.push({src:img.src,name:card.querySelector('.dish-name')?.textContent||'',desc:card.querySelector('.dish-desc')?.textContent||'',price:card.querySelector('.dish-price')?.textContent||''});
+    });
+    const half=document.querySelectorAll('.reel-item').length/2;
+    document.querySelectorAll('.reel-item').forEach((item,i)=>{
+      if(i>=half)return;
+      const img=item.querySelector('img');
+      gallery.push({src:img?img.src:'',name:item.querySelector('.reel-label')?.textContent||'',desc:'',price:''});
+    });
+  }
+
+  function show(idx){
+    buildGallery();
+    current=((idx%gallery.length)+gallery.length)%gallery.length;
+    const item=gallery[current];
+    lbImg.classList.add('switching');
+    setTimeout(()=>{ lbImg.src=item.src; lbName.textContent=item.name; lbDesc.textContent=item.desc; lbPrice.textContent=item.price; lbCtr.textContent=(current+1)+' / '+gallery.length; lbImg.classList.remove('switching'); },200);
+    lb.classList.add('open'); lb.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+  }
+  function close(){
+    lb.classList.remove('open'); lb.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+    setTimeout(()=>{lbImg.src=''},400);
+  }
+
+  document.querySelectorAll('.dish-img').forEach((el,i)=>el.addEventListener('click',()=>{buildGallery();show(i);}));
+  const reelItems=document.querySelectorAll('.reel-item');
+  const reelHalf=reelItems.length/2;
+  reelItems.forEach((el,i)=>{ if(i>=reelHalf)return; el.addEventListener('click',()=>{buildGallery();show(document.querySelectorAll('.dish-card').length+i);}); });
+
+  document.getElementById('lbClose').addEventListener('click',close);
+  document.querySelector('.lb-backdrop').addEventListener('click',close);
+  document.getElementById('lbPrev').addEventListener('click',()=>show(current-1));
+  document.getElementById('lbNext').addEventListener('click',()=>show(current+1));
+  document.addEventListener('keydown',e=>{
+    if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    if(e.key==='ArrowLeft')show(current-1);
+    if(e.key==='ArrowRight')show(current+1);
+  });
+  [document.getElementById('lbClose'),document.getElementById('lbPrev'),document.getElementById('lbNext')].forEach(el=>{
+    el.addEventListener('mouseenter',()=>document.body.classList.add('hovering'));
+    el.addEventListener('mouseleave',()=>document.body.classList.remove('hovering'));
+  });
+})();
+</script>
+</body>
+</html>
